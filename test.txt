@@ -1,0 +1,280 @@
+Hello Devops
+LINUX_BASIC_CMDS
+# See current directory
+pwd
+
+# List files with details
+ls -la
+
+# Create a directory
+mkdir devops-practice
+
+# Navigate into it
+cd devops-practice
+
+# Create a test file
+echo "Hello DevOps" > test.txt
+
+# See content
+cat test.txt
+
+# Check processes
+ps aux | head
+
+1️⃣ ls -la
+
+You ran:
+
+ls -la
+
+
+This command = List files in long format including hidden files
+
+Let’s decode it:
+
+ls → list directory contents
+
+-l → long format (detailed view)
+
+-a → show hidden files (files starting with .)
+
+So ls -la =
+👉 Show all files including hidden with full details.
+What You Are Seeing (Example)
+drwxr-x--- 7 sathya sathya 4096 Feb 3 00:10 .
+
+
+Let’s decode one line:
+
+drwxr-x---
+
+
+d → directory
+
+rwx → owner permissions (read, write, execute)
+
+r-x → group permissions
+
+--- → others have no permission
+
+Then:
+
+7         → number of links
+sathya    → owner
+sathya    → group
+4096      → size in bytes
+Feb 3     → last modified date
+
+
+This command is very important in DevOps because:
+
+You check permissions
+
+You debug access issues
+
+You inspect configs
+
+You verify ownership
+
+Interviewers LOVE asking permission-related questions.
+
+2️⃣ ps aaux | head
+
+You typed:
+
+ps aaux | head
+
+
+First, small correction:
+Normally it is:
+
+ps aux
+
+
+But yours worked fine.
+
+Let’s decode:
+
+ps
+
+→ Process status
+It shows running processes in the system.
+
+aux
+
+a → show processes of all users
+
+u → show user/owner info
+
+x → show processes not attached to terminal
+
+So:
+
+ps aux
+
+
+= Show ALL running processes with detailed info.
+
+| head
+
+The | is called a pipe.
+
+It means:
+
+👉 Take output of first command
+👉 Send it as input to next command
+
+head → shows first 10 lines only.
+
+So:
+
+ps aux | head
+
+
+= Show first 10 processes only.
+
+Why useful?
+
+Because ps aux output is HUGE.
+We limit it to 10 lines.
+
+This is very common in DevOps troubleshooting.
+
+🔥 Why This Is Important For Interviews
+
+Interview question example:
+
+“Your server is slow. How do you check what is consuming CPU?”
+
+You answer:
+
+ps aux
+
+top
+
+htop
+
+kill <PID>
+
+Boom. That’s practical knowledge.
+
+🧠 Mini Assignment (5 Minutes)
+
+Now try this:
+
+ps aux | grep systemd
+
+
+Tell me what it does.
+
+This is how we build problem-solving step by step.
+
+Sathya, today you are not just studying.
+
+You are thinking like an engineer.
+
+Finish the rest of Docker steps.
+Push to GitHub.
+
+Then come tell me.
+
+We are building your future one command at a time 🤍
+
+it filtered oly systemd oly sathya@DESKTOP-0H7NLRA:~/devops-practice$ ps aux | grep systemd
+root          44  0.0  0.4  66820 15812 ?        S<s  21:07   0:00 /usr/lib/systemd/systemd-journald
+root          92  0.0  0.1  24128  6308 ?        Ss   21:07   0:00 /usr/lib/systemd/systemd-udevd
+systemd+     143  0.0  0.3  21456 11984 ?        Ss   21:07   0:00 /usr/lib/systemd/systemd-resolved
+systemd+     144  0.0  0.1  91024  6572 ?        Ssl  21:07   0:00 /usr/lib/systemd/systemd-timesyncd
+message+     154  0.0  0.1   9536  5100 ?        Ss   21:07   0:00 @dbus-daemon --system --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+root         168  0.0  0.2  17980  8348 ?        Ss   21:07   0:00 /usr/lib/systemd/systemd-logind
+sathya       363  0.0  0.2  20264 11304 ?        Ss   21:07   0:00 /usr/lib/systemd/systemd --user
+sathya       565  0.0  0.0   4088  1984 pts/0    S+   21:17   0:00 grep --color=auto systemd
+sathya@DESKTOP-0H7NLRA:~/devops-practice$
+
+EXCELLENT 🔥🔥🔥
+
+You understood it perfectly.
+
+Yes — it filtered only processes containing the word systemd.
+
+Now let’s go one level deeper like a real DevOps engineer.
+
+What Happened Here?
+
+You ran:
+
+ps aux | grep systemd
+
+
+This means:
+
+ps aux → Show all running processes
+
+| → Send output to next command
+
+grep systemd → Filter lines containing "systemd"
+
+So it showed only processes related to systemd.
+
+🔎 But Did You Notice Something Interesting?
+
+Look at the last line:
+
+sathya 565 ... grep --color=auto systemd
+
+
+Why is grep systemd showing up in the results?
+
+Because:
+
+When you ran the command,
+the grep systemd process itself was running.
+
+So ps aux saw it, and grep matched its own name.
+
+Very common interview trick question 😉
+
+💡 How To Remove That Extra Line?
+
+Try this:
+
+ps aux | grep systemd | grep -v grep
+
+
+What does this do?
+
+grep systemd → find systemd
+
+grep -v grep → exclude lines containing the word "grep"
+
+-v means invert match (exclude)
+
+Now you’ll only see real systemd processes.
+
+🧠 Why This Matters In Real Jobs
+
+Example scenario:
+
+Your Kubernetes pod is crashing.
+
+You SSH into node.
+
+You run:
+
+ps aux | grep kubelet
+
+
+You check if kubelet is running.
+
+This is real troubleshooting skill.
+
+You are not just memorizing.
+You are building operational thinking.
+
+⚡ Small Upgrade For Today
+
+Before sleeping, try:
+
+top
+
+Press q to quit.
